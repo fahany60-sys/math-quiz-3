@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار القطوع الزائدة (4-3) | الأستاذ/عبدالناصر أبو العنين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2563EB;
+      --purple: #7C3AED;
+      --emerald: #059669;
+      --navy: #0B192C;
+      --danger: #DC2626;
+      --warning: #D97706;
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --shadow: 0 10px 30px rgba(11, 25, 44, 0.08);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-alt: #1E293B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #334155;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.25s, color 0.25s;
+      line-height: 1.7;
+    }
+
+    /* حاويات الرياضيات الصارمة LTR */
+    .math {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Inter', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.8px solid currentColor;
+      padding: 0 4px 2px;
+    }
+    .frac > span:last-child {
+      padding: 2px 4px 0;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .sqrt .rad {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+      transform: translateY(1px);
+    }
+    .sqrt .radicand {
+      border-top: 1.8px solid currentColor;
+      padding: 1px 4px 0 2px;
+      line-height: 1.15;
+    }
+    sup { font-size: 0.7em; vertical-align: super; line-height: 0; }
+
+    /* الترويسة */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #152C4E 65%, #1E3A8A 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 4px 20px rgba(11, 25, 44, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+    .brand .en-sub {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      color: #BFDBFE;
+      direction: ltr;
+      display: inline-block;
+    }
+    .signature {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.35rem;
+      color: #FDE68A;
+      letter-spacing: 0.2px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    /* الأزرار */
+    .btn {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s, opacity 0.15s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 13px;
+      font-size: 0.85rem;
+    }
+    .btn:hover { opacity: 0.92; }
+
+    /* النماذج */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 16px 0 20px;
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="password"], input[type="number"], input[type="url"], select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: 'Cairo', 'Inter', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    /* شريط معلومات الاختبار */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-box .val {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .stat-box.purple .val { color: var(--purple); }
+    .stat-box.emerald .val { color: var(--emerald); }
+    .stat-box .lbl { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+    /* المؤقت وشريط التقدم */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .timer-pill {
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    [data-theme="dark"] .timer-pill { background: #78350F; color: #FEF3C7; }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--purple), var(--emerald));
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    /* بطاقة السؤال */
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+    }
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 2.1;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.8px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: 'Cairo', 'Inter', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: rgba(37, 99, 235, 0.1);
+    }
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-key {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* التنقل السريع */
+    .q-nav-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 18px;
+    }
+    .dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .dot.answered { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .dot.current { outline: 2.5px solid var(--primary); }
+
+    /* المراجعة والنتيجة */
+    .review-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--surface-alt);
+    }
+    .review-item.correct { border-right: 5px solid var(--emerald); }
+    .review-item.wrong { border-right: 5px solid var(--danger); }
+    .code-box {
+      font-family: 'Inter', monospace;
+      font-size: 0.82rem;
+      background: var(--surface-alt);
+      border: 1px dashed var(--primary);
+      padding: 10px;
+      border-radius: 10px;
+      direction: ltr;
+      word-break: break-all;
+      margin: 10px 0;
+    }
+
+    /* الجداول */
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    th { background: var(--surface-alt); font-weight: 800; }
+
+    /* الرسم البياني */
+    .bar-row { margin-bottom: 10px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+    .bar-track { height: 12px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--emerald)); transition: width 0.4s; }
+
+    .hidden { display: none !important; }
+    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 600px) {
+      .brand h1 { font-size: 1.05rem; }
+      .signature { font-size: 1.1rem; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>اختبار الرياضيات التفاعلي — القطوع الزائدة (<span class="num">4-3</span>)</h1>
+      <span class="en-sub">Grade 12 Secondary · Conic Sections: Hyperbolas</span>
+    </div>
+    <div class="signature">الأستاذ/عبدالناصر أبو العنين</div>
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="themeToggle" onclick="toggleTheme()">🌙 الوضع الداكن</button>
+      <button class="btn btn-ghost" onclick="openTeacherModal()">🔐 لوحة المعلم</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- شاشة البداية -->
+  <section id="startView" class="card">
+    <h2 style="margin-bottom: 6px; color: var(--primary);">مرحبًا بك في اختبار درس القطوع الزائدة</h2>
+    <p style="color: var(--muted); font-size: 0.95rem;">
+      الصف الثالث الثانوي — المنهج السعودي | يتم حفظ إجاباتك ووقتك تلقائيًا أثناء الحل لمنع ضياعها.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="val" id="startQCount">15</div>
+        <div class="lbl">عدد الأسئلة</div>
+      </div>
+      <div class="stat-box purple">
+        <div class="val" id="startTotalPoints">15</div>
+        <div class="lbl">الدرجة الكلية</div>
+      </div>
+      <div class="stat-box emerald">
+        <div class="val" id="startDuration">60</div>
+        <div class="lbl">المدة (دقيقة)</div>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div>
+        <label for="studentName">الاسم الثلاثي</label>
+        <input type="text" id="studentName" placeholder="اكتب اسمك الثلاثي هنا" />
+      </div>
+      <div>
+        <label for="studentGrade">الصف الدراسي</label>
+        <input type="text" id="studentGrade" value="الصف الثالث الثانوي" readonly />
+      </div>
+      <div>
+        <label for="quizSelect">الاختبار المختار</label>
+        <select id="quizSelect">
+          <option value="hyperbola-4-3">القطوع الزائدة (الدرس 4-3)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex-between">
+      <button class="btn btn-primary" onclick="startQuiz(false)">🚀 ابدأ الاختبار الآن</button>
+      <button class="btn btn-outline hidden" id="resumeBtn" onclick="resumeQuiz()">↩️ استكمال المحاولة المحفوظة</button>
+    </div>
+  </section>
+
+  <!-- شاشة الاختبار -->
+  <section id="quizView" class="card hidden">
+    <div class="quiz-topbar">
+      <div>
+        <strong id="displayStudentName"></strong>
+        <span style="color: var(--muted); font-size: 0.85rem;"> | <span id="progressText">1 / 15</span></span>
+      </div>
+      <div class="timer-pill" id="timerDisplay">60:00</div>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="q-meta">
+      <span class="badge" id="qTopic"></span>
+      <span>الدرجة: <span class="num" id="qPoints">1</span></span>
+    </div>
+
+    <div class="q-text" id="qText"></div>
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="flex-between" style="margin-top: 20px;">
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" id="prevBtn" onclick="navigateQ(-1)">→ السابق</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="navigateQ(1)">التالي ←</button>
+      </div>
+      <button class="btn btn-emerald" onclick="submitQuiz()">✅ إرسال الاختبار</button>
+    </div>
+
+    <div class="q-nav-dots" id="qNavDots"></div>
+  </section>
+
+  <!-- شاشة النتيجة -->
+  <section id="resultView" class="card hidden">
+    <h2 style="color: var(--emerald); margin-bottom: 6px;">تم إرسال الاختبار بنجاح</h2>
+    <p id="resultSub" style="color: var(--muted); font-size: 0.92rem;"></p>
+
+    <div class="stats-row">
+      <div class="stat-box emerald">
+        <div class="val" id="resScore">0 / 15</div>
+        <div class="lbl">الدرجة</div>
+      </div>
+      <div class="stat-box">
+        <div class="val" id="resPercent">0%</div>
+        <div class="lbl">النسبة المئوية</div>
+      </div>
+      <div class="stat-box purple">
+        <div class="val" id="resTime">00:00</div>
+        <div class="lbl">الوقت المستغرق</div>
+      </div>
+    </div>
+
+    <div id="weakTopicsBox" class="review-item" style="margin-top: 10px;"></div>
+
+    <div style="margin: 16px 0;">
+      <label>كود النتيجة الاحتياطي (انسخه وأرسله للمعلم عند انقطاع الإنترنت):</label>
+      <div class="code-box" id="resultCodeBox"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn btn-outline" onclick="copyResultCode()">📋 نسخ كود النتيجة</button>
+        <button class="btn btn-emerald" onclick="shareWhatsApp()">📲 مشاركة النتيجة عبر واتساب</button>
+        <button class="btn btn-purple hidden" id="retryWrongBtn" onclick="retryWrong()">🔁 إعادة المحاولة للأسئلة التي أخطأت فيها (0)</button>
+        <button class="btn btn-primary" onclick="location.reload()">🏠 العودة للبداية</button>
+      </div>
+    </div>
+
+    <div id="approvalNotice" class="review-item hidden" style="border-right: 5px solid var(--warning);">
+      <strong>بانتظار اعتماد المعلم:</strong> تم إخفاء الإجابات النموذجية مؤقتًا حتى يعتمد الأستاذ/عبدالناصر أبو العنين نتيجتك من لوحة التحكم.
+    </div>
+
+    <div id="reviewContainer" style="margin-top: 18px;"></div>
+  </section>
+
+  <!-- نافذة دخول المعلم -->
+  <section id="teacherLoginView" class="card hidden">
+    <div class="flex-between" style="margin-bottom: 12px;">
+      <h2 style="color: var(--purple);">🔐 دخول لوحة تحكم المعلم</h2>
+      <button class="btn btn-outline" onclick="closeTeacherModal()">إغلاق</button>
+    </div>
+    <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 14px;">
+      يتم التحقق من صلاحية المعلم والمزامنة عبر الخادم الخلفي (Google Apps Script) دون تضمين كلمات مرور مكشوفة داخل هذا الملف.
+    </p>
+    <div class="form-grid">
+      <div>
+        <label for="cfgScriptUrl">رابط الخادم الخلفي (SCRIPT_URL)</label>
+        <input type="url" id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" dir="ltr" />
+      </div>
+      <div>
+        <label for="cfgQuizId">مُعرّف الاختبار (QUIZ_ID)</label>
+        <input type="text" id="cfgQuizId" value="hyperbola-4-3" dir="ltr" />
+      </div>
+      <div>
+        <label for="teacherPassword">كلمة مرور المعلم</label>
+        <input type="password" id="teacherPassword" placeholder="أدخل كلمة المرور للتحقق الخلفي" />
+      </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+      <button class="btn btn-purple" onclick="loginTeacher()">دخول عبر الخادم الخلفي</button>
+      <button class="btn btn-outline" onclick="enterLocalTeacherDemo()">عرض البيانات المحلية فقط (هذا الجهاز)</button>
+    </div>
+  </section>
+
+  <!-- لوحة تحكم المعلم -->
+  <section id="teacherPanelView" class="card hidden">
+    <div class="flex-between" style="margin-bottom: 14px;">
+      <h2 style="color: var(--purple);">📊 لوحة تحكم المعلم</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-emerald" onclick="exportCSV()">📥 تصدير CSV (UTF-8)</button>
+        <button class="btn btn-outline" onclick="closeTeacherModal()">العودة للاختبار</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="val" id="tAttemptsCount">0</div>
+        <div class="lbl">عدد المحاولات</div>
+      </div>
+      <div class="stat-box purple">
+        <div class="val" id="tStudentsCount">0</div>
+        <div class="lbl">عدد الطلاب</div>
+      </div>
+      <div class="stat-box emerald">
+        <div class="val" id="tAvgScore">0%</div>
+        <div class="lbl">متوسط الدرجات</div>
+      </div>
+    </div>
+
+    <!-- إعدادات الاختبار -->
+    <div class="review-item">
+      <h3 style="margin-bottom: 10px;">⚙️ إعدادات الاختبار</h3>
+      <div class="form-grid" style="margin: 0;">
+        <div>
+          <label for="setDuration">مدة الاختبار (بالدقائق)</label>
+          <input type="number" id="setDuration" min="5" max="240" value="60" />
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; justify-content:center;">
+          <label style="display:flex; gap:8px; align-items:center; margin:0;">
+            <input type="checkbox" id="setShuffleQ" style="width:auto;" /> خلط ترتيب الأسئلة
+          </label>
+          <label style="display:flex; gap:8px; align-items:center; margin:0;">
+            <input type="checkbox" id="setShuffleO" style="width:auto;" /> خلط ترتيب الاختيارات
+          </label>
+          <label style="display:flex; gap:8px; align-items:center; margin:0;">
+            <input type="checkbox" id="setRequireApproval" style="width:auto;" /> اشتراط اعتماد المعلم قبل عرض الإجابات
+          </label>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top: 10px;" onclick="saveSettings()">حفظ الإعدادات</button>
+    </div>
+
+    <!-- استيراد كود نتيجة -->
+    <div class="review-item">
+      <h3 style="margin-bottom: 8px;">📲 استيراد كود النتيجة المرسل عبر واتساب</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input type="text" id="importCodeInput" placeholder="الصق كود النتيجة هنا (HYP:...)" dir="ltr" style="flex:1; min-width:220px;" />
+        <button class="btn btn-emerald" onclick="importResultCode()">استيراد</button>
+      </div>
+    </div>
+
+    <!-- أداء الموضوعات -->
+    <div class="review-item">
+      <h3 style="margin-bottom: 10px;">📈 أداء الموضوعات على مستوى الصف</h3>
+      <div id="topicChart"></div>
+    </div>
+
+    <!-- جدول المحاولات -->
+    <div class="review-item">
+      <div class="flex-between">
+        <h3>📋 سجل المحاولات والطلاب</h3>
+        <input type="text" id="filterAttempts" placeholder="تصفية بالاسم..." oninput="renderAttemptsTable()" style="max-width:220px;" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الطالب</th>
+              <th>الدرجة</th>
+              <th>النسبة</th>
+              <th>الوقت</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="attemptsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- إدارة بنك الأسئلة -->
+    <div class="review-item">
+      <h3 style="margin-bottom: 10px;">📝 إدارة بنك الأسئلة (<span class="num" id="bankCountLabel">15</span> سؤال)</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="btn btn-primary" onclick="addQuestionPrompt()">➕ إضافة سؤال جديد</button>
+        <button class="btn btn-outline" onclick="resetDefaultBank()">استعادة البنك الافتراضي (15)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>الموضوع</th><th>نص السؤال</th><th>حذف</th></tr>
+          </thead>
+          <tbody id="bankTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+  /* =====================================================================
+     مكان ضبط الربط الخلفي (Google Apps Script) — بدون أي كلمات مرور هنا
+     ===================================================================== */
+  const DEFAULT_CONFIG = {
+    SCRIPT_URL: '',
+    QUIZ_ID: 'hyperbola-4-3',
+    durationMinutes: 60,
+    shuffleQuestions: false,
+    shuffleOptions: false,
+    requireApproval: false
+  };
+
+  /* دوال مساعدة لتنسيق الكسور العمودية والجذور */
+  const F = (num, den) => `<span class="math"><span class="frac"><span>${num}</span><span>${den}</span></span></span>`;
+  const R = (val) => `<span class="sqrt"><span class="rad">√</span><span class="radicand">${val}</span></span>`;
+  const M = (expr) => `<span class="math">${expr}</span>`;
+
+  /* =====================================================================
+     بنك الأسئلة المعتمد (15 سؤالاً مستخرجة من العرض التقديمي د43القطوع الزائدة.pptx)
+     ===================================================================== */
+  const DEFAULT_QUESTIONS = [
+    {
+      id: 1,
+      topic: 'الاتجاه والمركز',
+      points: 1,
+      text: `في القطع الزائد الذي معادلته ${M(`${F('(x + 1)<sup>2</sup>', '9')} - ${F('(y + 2)<sup>2</sup>', '16')} = 1`)} ، ما اتجاه المحور القاطع وما إحداثيات المركز؟`,
+      options: [
+        `أفقي، والمركز ${M('(-1, -2)')}`,
+        `رأسي، والمركز ${M('(-1, -2)')}`,
+        `أفقي، والمركز ${M('(1, 2)')}`,
+        `رأسي، والمركز ${M('(1, 2)')}`
+      ],
+      correct: 0,
+      explanation: `إشارة (+) عند ${M('x')} إذن المحور القاطع أفقي، والمركز ${M('(h, k) = (-1, -2)')}.`
+    },
+    {
+      id: 2,
+      topic: 'البؤرتان وطول البعد البؤري',
+      points: 1,
+      text: `في القطع الزائد ${M(`${F('(x + 1)<sup>2</sup>', '9')} - ${F('(y + 2)<sup>2</sup>', '16')} = 1`)} ، ما قيمة ${M('c')} وما طول البعد البؤري ${M('2c')}؟`,
+      options: [
+        `${M('c = 5')} وطول البعد البؤري ${M('10')}`,
+        `${M('c = 7')} وطول البعد البؤري ${M('14')}`,
+        `${M(`c = ${R('7')}`)} وطول البعد البؤري ${M(`2${R('7')}`)}`,
+        `${M('c = 25')} وطول البعد البؤري ${M('50')}`
+      ],
+      correct: 0,
+      explanation: `في القطع الزائد ${M(`c = ${R('a<sup>2</sup> + b<sup>2</sup>')} = ${R('9 + 16')} = ${R('25')} = 5`)}، إذن ${M('2c = 10')}.`
+    },
+    {
+      id: 3,
+      topic: 'خطا التقارب',
+      points: 1,
+      text: `ما معادلتا خطي التقارب للقطع الزائد ${M(`${F('(x + 1)<sup>2</sup>', '9')} - ${F('(y + 2)<sup>2</sup>', '16')} = 1`)}؟`,
+      options: [
+        M(`y + 2 = &plusmn; ${F('4', '3')} (x + 1)`),
+        M(`y + 2 = &plusmn; ${F('3', '4')} (x + 1)`),
+        M(`y - 2 = &plusmn; ${F('4', '3')} (x - 1)`),
+        M(`y + 1 = &plusmn; ${F('4', '3')} (x + 2)`)
+      ],
+      correct: 0,
+      explanation: `بما أن المحور القاطع أفقي، فإن ${M(`y - k = &plusmn; ${F('b', 'a')} (x - h)`)}، ومع ${M('a = 3, b = 4')} يكون الناتج ${M(`y + 2 = &plusmn; ${F('4', '3')} (x + 1)`)}.`
+    },
+    {
+      id: 4,
+      topic: 'البؤرتان وطول البعد البؤري',
+      points: 1,
+      text: `ما إحداثيات البؤرتين للقطع الزائد الذي معادلته ${M(`${F('x<sup>2</sup>', '4')} - ${F('y<sup>2</sup>', '1')} = 1`)}؟`,
+      options: [
+        M(`(&plusmn;${R('5')}, 0)`),
+        M(`(0, &plusmn;${R('5')})`),
+        M(`(&plusmn;${R('3')}, 0)`),
+        M('(&plusmn;2, 0)')
+      ],
+      correct: 0,
+      explanation: `المحور القاطع أفقي والمركز ${M('(0, 0)')}، و${M(`c = ${R('4 + 1')} = ${R('5')}`)}، إذن البؤرتان ${M(`(&plusmn;${R('5')}, 0)`)}.`
+    },
+    {
+      id: 5,
+      topic: 'خطا التقارب',
+      points: 1,
+      text: `ما معادلتا خطي التقارب للقطع الزائد ${M(`${F('x<sup>2</sup>', '4')} - ${F('y<sup>2</sup>', '1')} = 1`)}؟`,
+      options: [
+        M(`y = &plusmn; ${F('1', '2')} x`),
+        M('y = &plusmn; 2x'),
+        M(`y = &plusmn; ${F('1', '4')} x`),
+        M('y = &plusmn; 4x')
+      ],
+      correct: 0,
+      explanation: `لدينا ${M('a = 2, b = 1')} والاتجاه أفقي، لذا ${M(`y = &plusmn; ${F('b', 'a')} x = &plusmn; ${F('1', '2')} x`)}.`
+    },
+    {
+      id: 6,
+      topic: 'الاتجاه والمركز',
+      points: 1,
+      text: `ما الاتجاه وما إحداثيات المركز للقطع الزائد ${M(`${F('(y + 4)<sup>2</sup>', '64')} - ${F('(x + 1)<sup>2</sup>', '81')} = 1`)}؟`,
+      options: [
+        `رأسي، والمركز ${M('(-1, -4)')}`,
+        `أفقي، والمركز ${M('(-1, -4)')}`,
+        `رأسي، والمركز ${M('(-4, -1)')}`,
+        `أفقي، والمركز ${M('(1, 4)')}`
+      ],
+      correct: 0,
+      explanation: `إشارة (+) عند ${M('y')} إذن الاتجاه رأسي، و${M('h = -1, k = -4')} فالمركز ${M('(-1, -4)')}.`
+    },
+    {
+      id: 7,
+      topic: 'المحور القاطع والمرافق',
+      points: 1,
+      text: `في القطع الزائد ${M(`${F('(y + 4)<sup>2</sup>', '64')} - ${F('(x + 1)<sup>2</sup>', '81')} = 1`)} ، ما طول المحور القاطع وطول المحور المرافق؟`,
+      options: [
+        `القاطع ${M('16')}، والمرافق ${M('18')}`,
+        `القاطع ${M('18')}، والمرافق ${M('16')}`,
+        `القاطع ${M('8')}، والمرافق ${M('9')}`,
+        `القاطع ${M('64')}، والمرافق ${M('81')}`
+      ],
+      correct: 0,
+      explanation: `لدينا ${M('a = 8, b = 9')}، إذن طول القاطع ${M('2a = 16')} وطول المرافق ${M('2b = 18')}.`
+    },
+    {
+      id: 8,
+      topic: 'البؤرتان وطول البعد البؤري',
+      points: 1,
+      text: `ما إحداثيات البؤرتين للقطع الزائد ${M(`${F('y<sup>2</sup>', '4')} - ${F('x<sup>2</sup>', '17')} = 1`)}؟`,
+      options: [
+        M(`(0, &plusmn;${R('21')})`),
+        M(`(&plusmn;${R('21')}, 0)`),
+        M(`(0, &plusmn;${R('13')})`),
+        M('(0, &plusmn;2)')
+      ],
+      correct: 0,
+      explanation: `الاتجاه رأسي والمركز ${M('(0, 0)')}، و${M(`c = ${R('4 + 17')} = ${R('21')}`)}، إذن البؤرتان ${M(`(0, &plusmn;${R('21')})`)}.`
+    },
+    {
+      id: 9,
+      topic: 'الرأسان والمركز',
+      points: 1,
+      text: `ما إحداثيات الرأسين للقطع الزائد ${M(`${F('(x - 1)<sup>2</sup>', '9')} - ${F('(y - 5)<sup>2</sup>', '36')} = 1`)}؟`,
+      options: [
+        `${M('(4, 5)')} و ${M('(-2, 5)')}`,
+        `${M('(1, 8)')} و ${M('(1, 2)')}`,
+        `${M('(7, 5)')} و ${M('(-5, 5)')}`,
+        `${M('(1, 11)')} و ${M('(1, -1)')}`
+      ],
+      correct: 0,
+      explanation: `المركز ${M('(1, 5)')} و${M('a = 3')} والاتجاه أفقي، إذن الرأسان ${M('(1 &plusmn; 3, 5)')} أي ${M('(4, 5), (-2, 5)')}.`
+    },
+    {
+      id: 10,
+      topic: 'الصورة القياسية',
+      points: 1,
+      text: `عند كتابة المعادلة ${M('25y<sup>2</sup> - 16x<sup>2</sup> + 100y + 96x = 444')} على الصورة القياسية، ما المعادلة الناتجة؟`,
+      options: [
+        M(`${F('(y + 2)<sup>2</sup>', '16')} - ${F('(x - 3)<sup>2</sup>', '25')} = 1`),
+        M(`${F('(y - 2)<sup>2</sup>', '16')} - ${F('(x + 3)<sup>2</sup>', '25')} = 1`),
+        M(`${F('(x - 3)<sup>2</sup>', '25')} - ${F('(y + 2)<sup>2</sup>', '16')} = 1`),
+        M(`${F('(y + 2)<sup>2</sup>', '25')} - ${F('(x - 3)<sup>2</sup>', '16')} = 1`)
+      ],
+      correct: 0,
+      explanation: `بإكمال المربع: ${M('25(y + 2)<sup>2</sup> - 16(x - 3)<sup>2</sup> = 400')}، وبالقسمة على ${M('400')} نحصل على ${M(`${F('(y + 2)<sup>2</sup>', '16')} - ${F('(x - 3)<sup>2</sup>', '25')} = 1`)}.`
+    },
+    {
+      id: 11,
+      topic: 'الصورة القياسية',
+      points: 1,
+      text: `ما الصورة القياسية للقطع الزائد ${M('4y<sup>2</sup> - 9x<sup>2</sup> - 8y - 36x = 68')}؟`,
+      options: [
+        M(`${F('(y - 1)<sup>2</sup>', '9')} - ${F('(x + 2)<sup>2</sup>', '4')} = 1`),
+        M(`${F('(y + 1)<sup>2</sup>', '9')} - ${F('(x - 2)<sup>2</sup>', '4')} = 1`),
+        M(`${F('(x + 2)<sup>2</sup>', '4')} - ${F('(y - 1)<sup>2</sup>', '9')} = 1`),
+        M(`${F('(y - 1)<sup>2</sup>', '4')} - ${F('(x + 2)<sup>2</sup>', '9')} = 1`)
+      ],
+      correct: 0,
+      explanation: `بإكمال المربع والقسمة على ${M('36')} تصبح المعادلة ${M(`${F('(y - 1)<sup>2</sup>', '9')} - ${F('(x + 2)<sup>2</sup>', '4')} = 1`)}.`
+    },
+    {
+      id: 12,
+      topic: 'الصورة القياسية',
+      points: 1,
+      text: `ما مركز القطع الزائد الذي معادلته ${M('9y<sup>2</sup> - 4x<sup>2</sup> - 54y + 32x - 19 = 0')}؟`,
+      options: [
+        M('(4, 3)'),
+        M('(-4, -3)'),
+        M('(3, 4)'),
+        M('(-4, 3)')
+      ],
+      correct: 0,
+      explanation: `صورتها القياسية ${M(`${F('(y - 3)<sup>2</sup>', '4')} - ${F('(x - 4)<sup>2</sup>', '9')} = 1`)}، إذن المركز ${M('(4, 3)')}.`
+    },
+    {
+      id: 13,
+      topic: 'كتابة المعادلة من الخصائص',
+      points: 1,
+      text: `ما معادلة القطع الزائد الذي رأساه ${M('(-3, 2), (-3, -6)')} وبؤرتاه ${M('(-3, 3), (-3, -7)')}؟`,
+      options: [
+        M(`${F('(y + 2)<sup>2</sup>', '16')} - ${F('(x + 3)<sup>2</sup>', '9')} = 1`),
+        M(`${F('(x + 3)<sup>2</sup>', '16')} - ${F('(y + 2)<sup>2</sup>', '9')} = 1`),
+        M(`${F('(y + 2)<sup>2</sup>', '9')} - ${F('(x + 3)<sup>2</sup>', '16')} = 1`),
+        M(`${F('(y - 2)<sup>2</sup>', '16')} - ${F('(x - 3)<sup>2</sup>', '9')} = 1`)
+      ],
+      correct: 0,
+      explanation: `المركز ${M('(-3, -2)')}، و${M('a = 4, c = 5')} ومنه ${M('b<sup>2</sup> = 25 - 16 = 9')}، والاتجاه رأسي.`
+    },
+    {
+      id: 14,
+      topic: 'كتابة المعادلة من الخصائص',
+      points: 1,
+      text: `ما معادلة القطع الزائد الذي رأساه ${M('(-3, 0), (-9, 0)')} وخطا التقارب ${M('y = 2x + 12, y = -2x - 12')}؟`,
+      options: [
+        M(`${F('(x + 6)<sup>2</sup>', '9')} - ${F('y<sup>2</sup>', '36')} = 1`),
+        M(`${F('(x - 6)<sup>2</sup>', '9')} - ${F('y<sup>2</sup>', '36')} = 1`),
+        M(`${F('(x + 6)<sup>2</sup>', '36')} - ${F('y<sup>2</sup>', '9')} = 1`),
+        M(`${F('y<sup>2</sup>', '9')} - ${F('(x + 6)<sup>2</sup>', '36')} = 1`)
+      ],
+      correct: 0,
+      explanation: `المركز ${M('(-6, 0)')} و${M('a = 3')}، وميل خط التقارب ${M(`${F('b', 'a')} = 2`)} إذن ${M('b = 6')}، والاتجاه أفقي.`
+    },
+    {
+      id: 15,
+      topic: 'كتابة المعادلة من الخصائص',
+      points: 1,
+      text: `ما معادلة القطع الزائد الذي رأساه ${M('(3, 6), (3, 2)')} وطول المحور المرافق ${M('10')} وحدات؟`,
+      options: [
+        M(`${F('(y - 4)<sup>2</sup>', '4')} - ${F('(x - 3)<sup>2</sup>', '25')} = 1`),
+        M(`${F('(y - 4)<sup>2</sup>', '25')} - ${F('(x - 3)<sup>2</sup>', '4')} = 1`),
+        M(`${F('(x - 3)<sup>2</sup>', '4')} - ${F('(y - 4)<sup>2</sup>', '25')} = 1`),
+        M(`${F('(y + 4)<sup>2</sup>', '4')} - ${F('(x + 3)<sup>2</sup>', '25')} = 1`)
+      ],
+      correct: 0,
+      explanation: `المركز ${M('(3, 4)')}، و${M('2a = 4')} أي ${M('a = 2')}، و${M('2b = 10')} أي ${M('b = 5')}، والاتجاه رأسي.`
+    }
+  ];
+
+  /* الحالة والتخزين المحلي */
+  let config = JSON.parse(localStorage.getItem('hyp_config_v1')) || { ...DEFAULT_CONFIG };
+  let questionBank = JSON.parse(localStorage.getItem('hyp_bank_v1')) || JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+  let attempts = JSON.parse(localStorage.getItem('hyp_attempts_v1')) || [];
+  let activeQuestions = [];
+  let answers = {};
+  let currentIdx = 0;
+  let timerInterval = null;
+  let remainingSeconds = 0;
+  let startTimeMs = 0;
+  let currentStudent = { name: '', grade: 'الصف الثالث الثانوي', id: '' };
+  let lastResult = null;
+  let teacherAuthToken = null;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    setTimeout(() => t.classList.add('hidden'), 2800);
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('hyp_theme_v1', theme);
+    document.getElementById('themeToggle').textContent = theme === 'dark' ? '☀️ الوضع الفاتح' : '🌙 الوضع الداكن';
+  }
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  }
+
+  function updateStartStats() {
+    document.getElementById('startQCount').textContent = questionBank.length;
+    document.getElementById('startTotalPoints').textContent = questionBank.reduce((s, q) => s + (Number(q.points) || 1), 0);
+    document.getElementById('startDuration').textContent = config.durationMinutes;
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function getStudentId(name) {
+    let id = localStorage.getItem('hyp_student_id_' + name);
+    if (!id) {
+      id = 'S' + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 900 + 100);
+      localStorage.setItem('hyp_student_id_' + name, id);
+    }
+    return id;
+  }
+
+  function startQuiz(onlyIds = false) {
+    const nameInput = document.getElementById('studentName').value.trim();
+    if (!onlyIds && nameInput.split(/\s+/).length < 2) {
+      showToast('يرجى كتابة الاسم الثلاثي على الأقل');
+      return;
+    }
+    if (!onlyIds) {
+      currentStudent = {
+        name: nameInput,
+        grade: document.getElementById('studentGrade').value,
+        id: getStudentId(nameInput)
+      };
+    }
+
+    let pool = onlyIds
+      ? questionBank.filter(q => onlyIds.includes(q.id))
+      : [...questionBank];
+
+    if (config.shuffleQuestions) pool = shuffle(pool);
+
+    activeQuestions = pool.map(q => {
+      const mapped = q.options.map((txt, i) => ({ txt, isCorrect: i === q.correct }));
+      const opts = config.shuffleOptions ? shuffle(mapped) : mapped;
+      return { ...q, _opts: opts };
+    });
+
+    answers = {};
+    currentIdx = 0;
+    remainingSeconds = config.durationMinutes * 60;
+    startTimeMs = Date.now();
+    saveDraft();
+    showQuizView();
+  }
+
+  function resumeQuiz() {
+    const draft = JSON.parse(localStorage.getItem('hyp_draft_v1') || 'null');
+    if (!draft) return;
+    currentStudent = draft.currentStudent;
+    activeQuestions = draft.activeQuestions;
+    answers = draft.answers || {};
+    currentIdx = draft.currentIdx || 0;
+    remainingSeconds = draft.remainingSeconds || config.durationMinutes * 60;
+    startTimeMs = draft.startTimeMs || Date.now();
+    showQuizView();
+  }
+
+  function saveDraft() {
+    localStorage.setItem('hyp_draft_v1', JSON.stringify({
+      currentStudent, activeQuestions, answers, currentIdx, remainingSeconds, startTimeMs
+    }));
+  }
+
+  function showOnly(id) {
+    ['startView', 'quizView', 'resultView', 'teacherLoginView', 'teacherPanelView'].forEach(v => {
+      document.getElementById(v).classList.toggle('hidden', v !== id);
+    });
+  }
+
+  function showQuizView() {
+    showOnly('quizView');
+    document.getElementById('displayStudentName').textContent = currentStudent.name;
+    renderQuestion();
+    clearInterval(timerInterval);
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      remainingSeconds--;
+      updateTimerDisplay();
+      saveDraft();
+      if (remainingSeconds <= 0) {
+        clearInterval(timerInterval);
+        submitQuiz(true);
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.max(0, Math.floor(remainingSeconds / 60));
+    const s = Math.max(0, remainingSeconds % 60);
+    document.getElementById('timerDisplay').textContent =
+      `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function renderQuestion() {
+    const q = activeQuestions[currentIdx];
+    const total = activeQuestions.length;
+    document.getElementById('progressText').textContent = `${currentIdx + 1} / ${total}`;
+    document.getElementById('progressFill').style.width = `${((currentIdx + 1) / total) * 100}%`;
+    document.getElementById('qTopic').textContent = q.topic;
+    document.getElementById('qPoints').textContent = q.points || 1;
+    document.getElementById('qText').innerHTML = `${currentIdx + 1}. ${q.text}`;
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const grid = document.getElementById('optionsGrid');
+    grid.innerHTML = q._opts.map((opt, idx) => `
+      <button class="opt-btn ${answers[q.id] === idx ? 'selected' : ''}" onclick="selectOpt(${q.id}, ${idx})">
+        <span class="opt-key">${letters[idx] || idx + 1}</span>
+        <span>${opt.txt}</span>
+      </button>
+    `).join('');
+
+    document.getElementById('prevBtn').disabled = currentIdx === 0;
+    document.getElementById('nextBtn').disabled = currentIdx === total - 1;
+
+    document.getElementById('qNavDots').innerHTML = activeQuestions.map((item, i) => `
+      <button class="dot ${answers[item.id] !== undefined ? 'answered' : ''} ${i === currentIdx ? 'current' : ''}"
+        onclick="goToQ(${i})">${i + 1}</button>
+    `).join('');
+  }
+
+  function selectOpt(qId, optIdx) {
+    answers[qId] = optIdx;
+    saveDraft();
+    renderQuestion();
+  }
+  function navigateQ(step) {
+    const next = currentIdx + step;
+    if (next >= 0 && next < activeQuestions.length) {
+      currentIdx = next;
+      renderQuestion();
+    }
+  }
+  function goToQ(i) {
+    currentIdx = i;
+    renderQuestion();
+  }
+
+  async function submitQuiz(auto = false) {
+    if (!auto && Object.keys(answers).length < activeQuestions.length) {
+      if (!confirm('لديك أسئلة غير مجابة، هل تريد إرسال الاختبار الآن؟')) return;
+    }
+    clearInterval(timerInterval);
+    localStorage.removeItem('hyp_draft_v1');
+
+    const elapsedSec = Math.max(1, Math.floor((Date.now() - startTimeMs) / 1000));
+    let score = 0;
+    let totalPoints = 0;
+    const wrongIds = [];
+    const topicStats = {};
+
+    const details = activeQuestions.map(q => {
+      const pts = Number(q.points) || 1;
+      totalPoints += pts;
+      const chosenIdx = answers[q.id];
+      const chosenOpt = chosenIdx !== undefined ? q._opts[chosenIdx] : null;
+      const correctOpt = q._opts.find(o => o.isCorrect);
+      const isCorrect = !!(chosenOpt && chosenOpt.isCorrect);
+      if (isCorrect) score += pts;
+      else wrongIds.push(q.id);
+
+      if (!topicStats[q.topic]) topicStats[q.topic] = { correct: 0, total: 0 };
+      topicStats[q.topic].total += 1;
+      if (isCorrect) topicStats[q.topic].correct += 1;
+
+      return { q, isCorrect, chosenText: chosenOpt ? chosenOpt.txt : 'لم تتم الإجابة', correctText: correctOpt.txt };
+    });
+
+    const pct = totalPoints > 0 ? Math.round((score / totalPoints) * 100) : 0;
+    const weakTopics = Object.entries(topicStats)
+      .map(([t, s]) => ({ topic: t, acc: Math.round((s.correct / s.total) * 100) }))
+      .sort((a, b) => a.acc - b.acc)
+      .slice(0, 3);
+
+    const record = {
+      id: 'R' + Date.now(),
+      studentId: currentStudent.id,
+      name: currentStudent.name,
+      grade: currentStudent.grade,
+      quizId: config.QUIZ_ID,
+      score,
+      totalPoints,
+      pct,
+      elapsedSec,
+      wrongIds,
+      topicStats,
+      approved: !config.requireApproval,
+      timestamp: new Date().toISOString()
+    };
+
+    const payloadB64 = btoa(unescape(encodeURIComponent(JSON.stringify({
+      s: record.studentId, n: record.name, g: record.grade, q: record.quizId,
+      sc: record.score, tp: record.totalPoints, p: record.pct, t: record.elapsedSec,
+      ts: record.timestamp
+    }))));
+    record.code = 'HYP:' + payloadB64;
+
+    /* حفظ آخر 40 محاولة محليًا */
+    attempts.unshift(record);
+    if (attempts.length > 40) attempts = attempts.slice(0, 40);
+    localStorage.setItem('hyp_attempts_v1', JSON.stringify(attempts));
+
+    /* المزامنة الاختيارية مع Google Apps Script (في نطاق results/<studentId>) */
+    if (config.SCRIPT_URL) {
+      fetch(config.SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'saveResult', path: `results/${record.studentId}`, data: record })
+      }).catch(() => {});
+    }
+
+    lastResult = { record, details, weakTopics };
+    renderResultView();
+  }
+
+  function formatSec(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function renderResultView() {
+    showOnly('resultView');
+    const { record, details, weakTopics } = lastResult;
+    document.getElementById('resultSub').textContent = `${record.name} — ${record.grade}`;
+    document.getElementById('resScore').textContent = `${record.score} / ${record.totalPoints}`;
+    document.getElementById('resPercent').textContent = `${record.pct}%`;
+    document.getElementById('resTime').textContent = formatSec(record.elapsedSec);
+    document.getElementById('resultCodeBox').textContent = record.code;
+
+    document.getElementById('weakTopicsBox').innerHTML = `
+      <strong>أكثر 3 موضوعات تحتاج لمراجعة:</strong>
+      <ul style="margin:6px 18px 0 0;">
+        ${weakTopics.map(w => `<li>${w.topic}: <span class="num">${w.acc}%</span></li>`).join('')}
+      </ul>
+    `;
+
+    const retryBtn = document.getElementById('retryWrongBtn');
+    if (record.wrongIds.length > 0) {
+      retryBtn.classList.remove('hidden');
+      retryBtn.textContent = `🔁 إعادة المحاولة للأسئلة التي أخطأت فيها (${record.wrongIds.length})`;
+    } else {
+      retryBtn.classList.add('hidden');
+    }
+
+    const approvalNotice = document.getElementById('approvalNotice');
+    const reviewContainer = document.getElementById('reviewContainer');
+    if (config.requireApproval && !record.approved) {
+      approvalNotice.classList.remove('hidden');
+      reviewContainer.innerHTML = '';
+    } else {
+      approvalNotice.classList.add('hidden');
+      reviewContainer.innerHTML = `<h3 style="margin-bottom:10px;">📖 المراجعة والحل النموذجي</h3>` +
+        details.map((d, idx) => `
+          <div class="review-item ${d.isCorrect ? 'correct' : 'wrong'}">
+            <div><strong>${idx + 1}. ${d.q.text}</strong></div>
+            <div style="margin-top:6px; font-size:0.92rem;">
+              <div>إجابتك: ${d.chosenText}</div>
+              <div>الإجابة الصحيحة: <strong style="color:var(--emerald);">${d.correctText}</strong></div>
+              <div style="color:var(--muted); margin-top:4px;"><strong>الشرح:</strong> ${d.q.explanation || ''}</div>
+            </div>
+          </div>
+        `).join('');
+    }
+  }
+
+  function retryWrong() {
+    if (lastResult && lastResult.record.wrongIds.length > 0) {
+      startQuiz(lastResult.record.wrongIds);
+    }
+  }
+
+  function copyResultCode() {
+    if (!lastResult) return;
+    navigator.clipboard.writeText(lastResult.record.code).then(() => {
+      showToast('تم نسخ كود النتيجة بنجاح');
+    });
+  }
+
+  function shareWhatsApp() {
+    if (!lastResult) return;
+    const r = lastResult.record;
+    const msg = `نتيجة اختبار القطوع الزائدة (4-3)\nالطالب: ${r.name}\nالدرجة: ${r.score}/${r.totalPoints} (${r.pct}%)\nكود النتيجة: ${r.code}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  /* =====================================================================
+     لوحة تحكم المعلم
+     ===================================================================== */
+  function openTeacherModal() {
+    document.getElementById('cfgScriptUrl').value = config.SCRIPT_URL || '';
+    document.getElementById('cfgQuizId').value = config.QUIZ_ID || 'hyperbola-4-3';
+    showOnly('teacherLoginView');
+  }
+  function closeTeacherModal() {
+    showOnly('startView');
+  }
+
+  async function loginTeacher() {
+    const url = document.getElementById('cfgScriptUrl').value.trim();
+    const quizId = document.getElementById('cfgQuizId').value.trim() || 'hyperbola-4-3';
+    const pass = document.getElementById('teacherPassword').value;
+    if (!url || !pass) {
+      showToast('أدخل رابط SCRIPT_URL وكلمة المرور للتحقق الخلفي');
+      return;
+    }
+    config.SCRIPT_URL = url;
+    config.QUIZ_ID = quizId;
+    localStorage.setItem('hyp_config_v1', JSON.stringify(config));
+
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'teacherLogin', quizId, password: pass })
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        teacherAuthToken = data.token || true;
+        if (Array.isArray(data.attempts)) {
+          attempts = data.attempts;
+          localStorage.setItem('hyp_attempts_v1', JSON.stringify(attempts));
+        }
+        openTeacherPanel();
+      } else {
+        showToast('تعذر التحقق من كلمة المرور عبر الخادم الخلفي');
+      }
+    } catch {
+      showToast('تعذر الاتصال بالخادم الخلفي، يمكنك فتح البيانات المحلية مؤقتًا');
+    }
+  }
+
+  function enterLocalTeacherDemo() {
+    openTeacherPanel();
+  }
+
+  function openTeacherPanel() {
+    showOnly('teacherPanelView');
+    document.getElementById('setDuration').value = config.durationMinutes;
+    document.getElementById('setShuffleQ').checked = config.shuffleQuestions;
+    document.getElementById('setShuffleO').checked = config.shuffleOptions;
+    document.getElementById('setRequireApproval').checked = config.requireApproval;
+    renderTeacherStats();
+    renderAttemptsTable();
+    renderBankTable();
+  }
+
+  function saveSettings() {
+    config.durationMinutes = Math.max(5, Number(document.getElementById('setDuration').value) || 60);
+    config.shuffleQuestions = document.getElementById('setShuffleQ').checked;
+    config.shuffleOptions = document.getElementById('setShuffleO').checked;
+    config.requireApproval = document.getElementById('setRequireApproval').checked;
+    localStorage.setItem('hyp_config_v1', JSON.stringify(config));
+    updateStartStats();
+    showToast('تم حفظ الإعدادات وتحديثها ديناميكيًا');
+  }
+
+  function renderTeacherStats() {
+    document.getElementById('tAttemptsCount').textContent = attempts.length;
+    const uniqueStudents = new Set(attempts.map(a => a.studentId || a.name)).size;
+    document.getElementById('tStudentsCount').textContent = uniqueStudents;
+    const avg = attempts.length ? Math.round(attempts.reduce((s, a) => s + a.pct, 0) / attempts.length) : 0;
+    document.getElementById('tAvgScore').textContent = `${avg}%`;
+
+    const agg = {};
+    attempts.forEach(a => {
+      if (!a.topicStats) return;
+      Object.entries(a.topicStats).forEach(([t, s]) => {
+        if (!agg[t]) agg[t] = { c: 0, n: 0 };
+        agg[t].c += s.correct;
+        agg[t].n += s.total;
+      });
+    });
+
+    const chart = document.getElementById('topicChart');
+    const entries = Object.entries(agg);
+    if (!entries.length) {
+      chart.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">لا توجد محاولات كافية لرسم أداء الموضوعات بعد.</p>`;
+      return;
+    }
+    chart.innerHTML = entries.map(([t, v]) => {
+      const p = v.n ? Math.round((v.c / v.n) * 100) : 0;
+      return `
+        <div class="bar-row">
+          <div class="bar-label"><span>${t}</span><span class="num">${p}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${p}%"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderAttemptsTable() {
+    const q = (document.getElementById('filterAttempts').value || '').trim().toLowerCase();
+    const rows = attempts.filter(a => !q || (a.name || '').toLowerCase().includes(q));
+    document.getElementById('attemptsTbody').innerHTML = rows.map(a => `
+      <tr>
+        <td>${a.name}</td>
+        <td class="num">${a.score} / ${a.totalPoints}</td>
+        <td class="num">${a.pct}%</td>
+        <td class="num">${formatSec(a.elapsedSec || 0)}</td>
+        <td>${a.approved ? 'معتمد' : 'بانتظار الاعتماد'}</td>
+        <td style="display:flex; gap:6px; flex-wrap:wrap;">
+          ${!a.approved ? `<button class="btn btn-emerald" style="padding:4px 8px; font-size:0.78rem;" onclick="approveAttempt('${a.id}')">اعتماد</button>` : ''}
+          <button class="btn btn-danger" style="padding:4px 8px; font-size:0.78rem;" onclick="deleteAttempt('${a.id}')">حذف</button>
+        </td>
+      </tr>
+    `).join('') || `<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد محاولات مسجلة</td></tr>`;
+  }
+
+  function approveAttempt(id) {
+    const a = attempts.find(x => x.id === id);
+    if (a) a.approved = true;
+    localStorage.setItem('hyp_attempts_v1', JSON.stringify(attempts));
+    renderAttemptsTable();
+  }
+  function deleteAttempt(id) {
+    attempts = attempts.filter(x => x.id !== id);
+    localStorage.setItem('hyp_attempts_v1', JSON.stringify(attempts));
+    renderTeacherStats();
+    renderAttemptsTable();
+  }
+
+  function importResultCode() {
+    const raw = document.getElementById('importCodeInput').value.trim();
+    if (!raw.startsWith('HYP:')) {
+      showToast('صيغة الكود غير صحيحة');
+      return;
+    }
+    try {
+      const obj = JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));
+      attempts.unshift({
+        id: 'IMP' + Date.now(),
+        studentId: obj.s,
+        name: obj.n,
+        grade: obj.g,
+        quizId: obj.q,
+        score: obj.sc,
+        totalPoints: obj.tp,
+        pct: obj.p,
+        elapsedSec: obj.t,
+        approved: true,
+        timestamp: obj.ts,
+        code: raw
+      });
+      localStorage.setItem('hyp_attempts_v1', JSON.stringify(attempts));
+      document.getElementById('importCodeInput').value = '';
+      renderTeacherStats();
+      renderAttemptsTable();
+      showToast('تم استيراد نتيجة الطالب بنجاح');
+    } catch {
+      showToast('تعذر قراءة كود النتيجة');
+    }
+  }
+
+  function exportCSV() {
+    const header = ['الطالب', 'الصف', 'الدرجة', 'الدرجة الكلية', 'النسبة %', 'الوقت (ثانية)', 'التاريخ'];
+    const lines = attempts.map(a => [
+      `"${(a.name || '').replace(/"/g, '""')}"`,
+      `"${(a.grade || '').replace(/"/g, '""')}"`,
+      a.score, a.totalPoints, a.pct, a.elapsedSec || 0, a.timestamp || ''
+    ].join(','));
+    const csv = '\uFEFF' + [header.join(','), ...lines].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `results-${config.QUIZ_ID}.csv`;
+    a.click();
+  }
+
+  function renderBankTable() {
+    document.getElementById('bankCountLabel').textContent = questionBank.length;
+    document.getElementById('bankTbody').innerHTML = questionBank.map((q, i) => `
+      <tr>
+        <td class="num">${i + 1}</td>
+        <td>${q.topic}</td>
+        <td>${q.text}</td>
+        <td><button class="btn btn-danger" style="padding:4px 8px; font-size:0.78rem;" onclick="deleteQuestion(${q.id})">حذف</button></td>
+      </tr>
+    `).join('');
+  }
+
+  function addQuestionPrompt() {
+    const topic = prompt('الموضوع:');
+    if (!topic) return;
+    const text = prompt('نص السؤال:');
+    if (!text) return;
+    const o0 = prompt('الاختيار الصحيح (1):');
+    const o1 = prompt('اختيار (2):');
+    const o2 = prompt('اختيار (3):');
+    const o3 = prompt('اختيار (4):');
+    if (!o0 || !o1 || !o2 || !o3) return;
+    questionBank.push({
+      id: Date.now(),
+      topic, points: 1, text,
+      options: [o0, o1, o2, o3],
+      correct: 0,
+      explanation: 'تمت إضافته من لوحة المعلم.'
+    });
+    localStorage.setItem('hyp_bank_v1', JSON.stringify(questionBank));
+    renderBankTable();
+    updateStartStats();
+  }
+
+  function deleteQuestion(id) {
+    if (!confirm('حذف هذا السؤال؟')) return;
+    questionBank = questionBank.filter(q => q.id !== id);
+    localStorage.setItem('hyp_bank_v1', JSON.stringify(questionBank));
+    renderBankTable();
+    updateStartStats();
+  }
+
+  function resetDefaultBank() {
+    if (!confirm('استعادة الـ 15 سؤالًا الافتراضية من الدرس 4-3؟')) return;
+    questionBank = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+    localStorage.setItem('hyp_bank_v1', JSON.stringify(questionBank));
+    renderBankTable();
+    updateStartStats();
+  }
+
+  /* التهيئة الأولية */
+  (function init() {
+    const savedTheme = localStorage.getItem('hyp_theme_v1') || 'light';
+    applyTheme(savedTheme);
+    updateStartStats();
+    if (localStorage.getItem('hyp_draft_v1')) {
+      document.getElementById('resumeBtn').classList.remove('hidden');
+    }
+  })();
+</script>
+</body>
+</html>
